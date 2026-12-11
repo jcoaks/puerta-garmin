@@ -1,6 +1,6 @@
 # Puerta
 
-Abre la reja de tu casa con un toque en el reloj. Una app para el **Garmin Instinct 3 AMOLED** manda la orden a un servicio propio que corre en un servidor de casa, y éste da un pulso corto a la hembrilla eléctrica a través de un apagador inteligente **Tapo**.
+Abre la reja de tu casa con un toque en el reloj. Una app para relojes **Garmin** (probada en el **Instinct 3 AMOLED**; también compilada para el **vívoactive 6**) manda la orden a un servicio propio que corre en un servidor de casa, y éste da un pulso corto a la hembrilla eléctrica a través de un apagador inteligente **Tapo**.
 
 Sin nube de terceros para el control y sin Home Assistant.
 
@@ -65,7 +65,7 @@ flowchart LR
 
 | Pieza | Dónde corre | Qué hace |
 |---|---|---|
-| **App del reloj** | Garmin Instinct 3 AMOLED (Connect IQ, Monkey C) | Muestra el estado, lee el botón START y hace la petición web. Lleva compilados la URL y el token. |
+| **App del reloj** | Garmin Instinct 3 AMOLED o vívoactive 6 (Connect IQ, Monkey C) | Muestra el estado, lee el botón START y hace la petición web. Lleva compilados la URL y el token. |
 | **Garmin Connect** | Teléfono | Hace de puente: el reloj no tiene Wi-Fi ni datos, así que sus peticiones web salen por el teléfono. |
 | **Tailscale Funnel** | Servidor + red de Tailscale | Publica el servicio en internet con un nombre `https://<equipo>.<tailnet>.ts.net` y un certificado válido, que Garmin exige. |
 | **Servicio `puerta`** | Contenedor Docker en el servidor | Autentica, limita el uso y controla el apagador. Escucha solo en `127.0.0.1`. |
@@ -130,7 +130,7 @@ Como el servicio está en internet, la protección vive en el backend:
 
 ### Hardware
 
-- **Reloj:** Garmin Instinct 3 AMOLED 45 mm o 50 mm (solo botones, sin táctil).
+- **Reloj:** Garmin Instinct 3 AMOLED 45 mm o 50 mm (solo botones), o vívoactive 6 (táctil y botones).
 - **Teléfono** con la app **Garmin Connect**, emparejado con el reloj.
 - **Apagador inteligente Tapo** conectado a la hembrilla. Probado con el **S505** de una tecla.
 - **Hembrilla eléctrica** (la actual funciona con corriente alterna y zumba al activarse).
@@ -143,7 +143,7 @@ Como el servicio está en internet, la protección vive en el backend:
 | Servidor | Docker con Compose, Tailscale instalado y con sesión iniciada |
 | Cuenta Tailscale | **HTTPS Certificates** activado y **Funnel** permitido para tu equipo (política de acceso, `nodeAttrs`) |
 | App Tapo | **Compatibilidad con terceros** activada (Yo → Tapo Lab), IP fija reservada en el router y **auto-apagado a 1 s** |
-| Computadora de desarrollo | Connect IQ SDK (probado con 9.3.1) y los dispositivos Instinct 3 AMOLED, JDK, una clave de desarrollador de Garmin |
+| Computadora de desarrollo | Connect IQ SDK (probado con 9.3.1) y los dispositivos de tu reloj (Instinct 3 AMOLED o vívoactive 6), JDK, una clave de desarrollador de Garmin |
 | Para instalar en el reloj | Un cable USB de datos y, en Mac, una app MTP como OpenMTP |
 | Opcional | Un bot de Telegram para los avisos |
 
@@ -160,14 +160,15 @@ Versiones del backend (fijadas en `requirements.txt`): Python 3.12, FastAPI 0.16
 │   ├── requirements.txt     Dependencias con versión fija
 │   └── .env.example         Plantilla de configuración (copia a .env)
 ├── watch/
-│   ├── manifest.xml         Productos: instinct3amoled45mm y 50mm
+│   ├── manifest.xml         Productos: instinct3amoled45mm, 50mm y vivoactive6
 │   ├── monkey.jungle        Proyecto Connect IQ
 │   ├── secrets.example.xml  Plantilla de URL y token (copia a resources/secrets/secrets.xml)
 │   ├── source/
 │   │   ├── DoorApp.mc       Entrada de la app
 │   │   ├── DoorView.mc      Pantalla: aro de 60 marcas, puerta y textos
 │   │   └── DoorDelegate.mc  Botón START, petición web y manejo de errores
-│   └── resources/           Ícono (60×60) y cadenas
+│   ├── resources/           Ícono (60×60) y cadenas
+│   └── resources-vivoactive6/  Ícono (54×54) y texto para pantalla táctil
 └── docs/
     └── pantallas.svg        Imagen de las cuatro pantallas
 ```
@@ -256,7 +257,7 @@ monkeyc -f monkey.jungle -d instinct3amoled45mm -o bin/Puerta.prg \
         -y ~/.garmin/developer_key.der -w
 ```
 
-Usa `instinct3amoled50mm` si tu reloj es el de 50 mm. Para probarlo antes en el simulador, ejecuta `connectiq` y luego `monkeydo bin/Puerta.prg instinct3amoled45mm`. **El simulador sí abre la reja**, porque llama al servicio real.
+Usa `instinct3amoled50mm` si tu reloj es el de 50 mm, o `vivoactive6` para el vívoactive 6. Para probarlo antes en el simulador, ejecuta `connectiq` y luego `monkeydo bin/Puerta.prg instinct3amoled45mm`. **El simulador sí abre la reja**, porque llama al servicio real.
 
 ### 4. Instalar en el reloj
 
@@ -306,7 +307,7 @@ Se dibujan por código, sin imágenes, a partir del tamaño de la pantalla (dise
 
 | Estado | Aro de 60 marcas | Puerta | Texto |
 |---|---|---|---|
-| **Listo** | apagadas | blanca | Abrir · Pulsa START |
+| **Listo** | apagadas | blanca | Abrir · Pulsa START (vívoactive 6: Toca la pantalla) |
 | **Abriendo** | se encienden en amarillo, una a una | amarilla | Abriendo · Un momento |
 | **Abierta** | todas en verde | con la hoja abierta | Abierta · Puerta abierta |
 | **Error** | todas en rojo | con un signo de exclamación | Error · el mensaje |

@@ -108,7 +108,7 @@ class DoorView extends WatchUi.View {
 
         // Palabra principal y texto de apoyo
         var word = "Abrir";
-        var sub = "Pulsa START";
+        var sub = WatchUi.loadResource(Rez.Strings.Hint);
         var subColor = COLOR_MUTED;
         if (state == STATE_SENDING) {
             word = "Abriendo";
