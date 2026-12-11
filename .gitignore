@@ -1,0 +1,5 @@
+backend/.env
+watch/resources/secrets/secrets.xml
+watch/bin/
+.DS_Store
+CLAUDE.md

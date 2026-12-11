@@ -1,0 +1,7 @@
+services:
+  puerta:
+    build: .
+    container_name: puerta
+    restart: unless-stopped
+    network_mode: host   # escucha solo en 127.0.0.1:8788 y alcanza el apagador en la LAN
+    env_file: .env

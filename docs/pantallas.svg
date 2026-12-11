@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 410" width="1360" height="410" role="img" aria-label="Las cuatro pantallas de la app Puerta: Listo, Abriendo, Abierta y Error">
+  <rect width="1360" height="410" rx="20" fill="#13161a"/>
+
+  <!-- 1. Listo -->
+  <circle cx="190" cy="190" r="158" fill="#2e3439" stroke="#444c52" stroke-width="3"/>
+  <svg x="40" y="40" width="300" height="300" viewBox="0 0 390 390">
+    <circle cx="195" cy="195" r="195" fill="#000"/>
+    <circle cx="195" cy="195" r="176" fill="none" stroke="#2b2f31" stroke-width="18" stroke-dasharray="3 15.43" transform="rotate(-90 195 195)"/>
+    <text x="195" y="98" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="4" fill="#8b9499">PUERTA</text>
+    <rect x="165" y="118" width="60" height="104" rx="7" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <circle cx="211" cy="172" r="4.5" fill="#ffffff"/>
+    <text x="195" y="284" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#ffffff">Abrir</text>
+    <text x="195" y="318" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#8b9499">Pulsa START</text>
+  </svg>
+  <text x="190" y="378" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#a3acb1">Listo</text>
+
+  <!-- 2. Abriendo -->
+  <circle cx="520" cy="190" r="158" fill="#2e3439" stroke="#444c52" stroke-width="3"/>
+  <svg x="370" y="40" width="300" height="300" viewBox="0 0 390 390">
+    <defs>
+      <mask id="lit2" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="390">
+        <circle cx="195" cy="195" r="176" fill="none" stroke="#ffffff" stroke-width="30" stroke-dasharray="663.5 1300" transform="rotate(-90 195 195)"/>
+      </mask>
+    </defs>
+    <circle cx="195" cy="195" r="195" fill="#000"/>
+    <circle cx="195" cy="195" r="176" fill="none" stroke="#2b2f31" stroke-width="18" stroke-dasharray="3 15.43" transform="rotate(-90 195 195)"/>
+    <g mask="url(#lit2)">
+      <circle cx="195" cy="195" r="176" fill="none" stroke="#ffd60a" stroke-width="18" stroke-dasharray="3 15.43" transform="rotate(-90 195 195)"/>
+    </g>
+    <text x="195" y="98" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="4" fill="#8b9499">PUERTA</text>
+    <rect x="165" y="118" width="60" height="104" rx="7" fill="none" stroke="#ffd60a" stroke-width="5"/>
+    <circle cx="211" cy="172" r="4.5" fill="#ffd60a"/>
+    <text x="195" y="284" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#ffffff">Abriendo</text>
+    <text x="195" y="318" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#8b9499">Un momento</text>
+  </svg>
+  <text x="520" y="378" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#a3acb1">Abriendo</text>
+
+  <!-- 3. Abierta -->
+  <circle cx="850" cy="190" r="158" fill="#2e3439" stroke="#444c52" stroke-width="3"/>
+  <svg x="700" y="40" width="300" height="300" viewBox="0 0 390 390">
+    <defs>
+      <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#30d158" stop-opacity="0.45"/>
+        <stop offset="1" stop-color="#30d158" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="195" cy="195" r="195" fill="#000"/>
+    <circle cx="195" cy="170" r="110" fill="url(#glow3)"/>
+    <circle cx="195" cy="195" r="176" fill="none" stroke="#30d158" stroke-width="18" stroke-dasharray="3 15.43" transform="rotate(-90 195 195)"/>
+    <text x="195" y="98" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="4" fill="#8b9499">PUERTA</text>
+    <rect x="165" y="118" width="60" height="104" rx="7" fill="#0b3b1e" stroke="#30d158" stroke-width="5"/>
+    <polygon points="165,118 197,129 197,213 165,222" fill="#30d158"/>
+    <text x="195" y="284" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#ffffff">Abierta</text>
+    <text x="195" y="318" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#30d158">Puerta abierta</text>
+  </svg>
+  <text x="850" y="378" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#a3acb1">Abierta</text>
+
+  <!-- 4. Error -->
+  <circle cx="1180" cy="190" r="158" fill="#2e3439" stroke="#444c52" stroke-width="3"/>
+  <svg x="1030" y="40" width="300" height="300" viewBox="0 0 390 390">
+    <circle cx="195" cy="195" r="195" fill="#000"/>
+    <circle cx="195" cy="195" r="176" fill="none" stroke="#ff453a" stroke-width="18" stroke-dasharray="3 15.43" transform="rotate(-90 195 195)"/>
+    <text x="195" y="98" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="4" fill="#8b9499">PUERTA</text>
+    <rect x="165" y="118" width="60" height="104" rx="7" fill="none" stroke="#ff453a" stroke-width="5"/>
+    <rect x="192" y="138" width="6" height="40" rx="3" fill="#ff453a"/>
+    <circle cx="195" cy="196" r="4.5" fill="#ff453a"/>
+    <text x="195" y="284" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#ffffff">Error</text>
+    <text x="195" y="318" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#ff9a92">Sin conexion al telefono</text>
+  </svg>
+  <text x="1180" y="378" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#a3acb1">Error</text>
+</svg>
